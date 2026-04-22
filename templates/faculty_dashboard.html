@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - Advance Attendance Manager</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar glass-nav">
+        <div class="brand">Advance Attendance Manager Faculty</div>
+        <div class="user-info">
+            <span>Welcome, {{ user.name }}</span>
+            <div class="nav-buttons">
+                <button id="refresh-btn" class="btn-secondary btn-sm">Refresh Data</button>
+                <a href="{{ url_for('logout') }}" class="btn-secondary btn-sm">Logout</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="dashboard-container">
+        
+        <div class="faculty-grid">
+            <!-- Mark Attendance Section -->
+            <div class="glass-panel attendance-panel">
+                <h3>Mark Attendance</h3>
+                <form id="mark-attendance-form" class="dashboard-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="subject_id">Subject</label>
+                            <select id="subject_id" required>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="student-list-container">
+                        <table class="data-table" id="students-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Roll No</th>
+                                    <th>Status (P/A)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="submit" class="btn-primary" style="margin-top: 1rem;">Submit Attendance</button>
+                </form>
+            </div>
+            
+            <!-- Leave Approvals Section -->
+            <div class="glass-panel leaves-panel">
+                <h3>Leave Requests</h3>
+                <div class="table-responsive">
+                    <table class="data-table" id="faculty-leaves-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Dates</th>
+                                <th>Reason</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}?v=2"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('date').valueAsDate = new Date();
+            loadFacultyData();
+            document.getElementById('refresh-btn').addEventListener('click', loadFacultyData);
+            // Auto-refresh every 30 seconds to check for new leave requests
+            setInterval(loadFacultyData, 30000);
+        });
+    </script>
+</body>
+</html>
